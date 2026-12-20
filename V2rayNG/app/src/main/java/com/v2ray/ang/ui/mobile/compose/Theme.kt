@@ -99,7 +99,7 @@ private val DarkColor = darkColorScheme(
     surfaceContainerLow = Color(0xFF101A15), // Dark Gray
     surfaceContainer = Color(0xFF142019), // Dark Gray
     surfaceContainerHigh = Color(0xFF1B2922), // Dark Gray
-    surfaceContainerHighest = Color(0xFF25342C, // Dark Gray
+    surfaceContainerHighest = Color(0xFF25342C), // Dark Gray
 )
 
 // Semantic Colors

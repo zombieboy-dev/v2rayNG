@@ -68,12 +68,24 @@ jobs:
           java-version: '21'
 
       - name: Build debug APK
+        if: false
         run: |
           cd ${{ github.workspace }}/V2rayNG
           echo "sdk.dir=${ANDROID_HOME}" > local.properties
           chmod 755 gradlew
           ./gradlew assembleDebug -PNDK_VERSION="$NDK_VERSION"
-
+      - name: Build signed APK
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          cd ${{ github.workspace }}/V2rayNG
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
+          chmod 755 gradlew
+          ./gradlew assembleDebug -PNDK_VERSION="$NDK_VERSION" \
+            -Pandroid.injected.signing.store.file="${{ github.workspace }}/zombienet.jks" \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias=zombienet \
+            -Pandroid.injected.signing.key.password="$KS_PASS"
       - name: Upload APKs
         uses: actions/upload-artifact@v7
         with:

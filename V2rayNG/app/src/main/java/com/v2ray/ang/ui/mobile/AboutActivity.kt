@@ -86,7 +86,7 @@ fun AboutScreen(
             SettingsMenuItem(
                 icon = painterResource(R.drawable.ic_source_code_24dp),
                 title = stringResource(R.string.title_source_code),
-                onClick = { viewModel.openSourceCodeUrl(context) }
+                onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/zombieboy-dev/v2rayNG"))) }
             )
             SettingsMenuItem(
                 icon = painterResource(R.drawable.license_24px),
@@ -98,7 +98,7 @@ fun AboutScreen(
                 title = stringResource(R.string.title_translators),
                 onClick = onTranslatorsClick
             )
-            SettingsMenuItem(
+            /*SettingsMenuItem(
                 icon = painterResource(R.drawable.ic_feedback_24dp),
                 title = stringResource(R.string.title_pref_feedback),
                 onClick = { viewModel.openIssuesUrl(context) }
@@ -112,7 +112,12 @@ fun AboutScreen(
                 icon = painterResource(R.drawable.ic_privacy_24dp),
                 title = stringResource(R.string.title_privacy_policy),
                 onClick = { viewModel.openPrivacyPolicyUrl(context) }
-            )
+            )*/
+            Text(
+    text = "Based on v2rayNG by 2dust (GPL-3.0)",
+    style = MaterialTheme.typography.bodySmall,
+    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+)
             VersionInfoBlock(
                 versionText = viewModel.versionText,
                 appIdText = viewModel.appIdText

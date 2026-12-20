@@ -56,9 +56,9 @@ internal val primaryDrawerItems = listOf(
 )
 
 internal val drawerItems = primaryDrawerItems + listOf(
-    MainDestination.Promotion,
+    //MainDestination.Promotion,
     MainDestination.Logcat,
-    MainDestination.CheckUpdate,
+    //MainDestination.CheckUpdate,
     MainDestination.BackupRestore,
     MainDestination.About
 )
@@ -80,7 +80,7 @@ fun MainDrawerContent(drawerState: DrawerState, onNavigate: (MainDestination) ->
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(180.dp)
+                    .height(200.dp)
             ) {
                 Column(
                     modifier = Modifier
@@ -91,9 +91,9 @@ fun MainDrawerContent(drawerState: DrawerState, onNavigate: (MainDestination) ->
                 ) {
                     val isDarkTheme = LocalDarkTheme.current
                     Image(
-                        painter = painterResource(R.mipmap.ic_launcher_foreground),
+                        painter = painterResource(R.drawable.ic_zn_foreground),
                         contentDescription = null,
-                        modifier = Modifier.size(120.dp),
+                        modifier = Modifier.size(140.dp),
                         colorFilter = if (isDarkTheme) {
                             ColorFilter.tint(Color.White, BlendMode.SrcIn)
                         } else {
